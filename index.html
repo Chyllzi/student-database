@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 11 - Student CRUD System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="panel">
+      <div class="heading">
+        <p class="eyebrow">Module 8 · Laboratory Activity 11</p>
+        <h1>Student CRUD System</h1>
+        <p>Cloud-based student record management using Google Sheets.</p>
+      </div>
+
+      <form id="studentForm" novalidate>
+        <input type="hidden" id="studentId">
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter student name" maxlength="100" required>
+            <small class="error" id="nameError"></small>
+          </div>
+
+          <div class="field">
+            <label for="studentCourse">Course</label>
+            <input type="text" id="studentCourse" placeholder="Example: BSIT" maxlength="100" required>
+            <small class="error" id="courseError"></small>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="saveBtn">Add Student</button>
+          <button type="button" id="cancelBtn" class="secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+
+      <div id="statusMessage" class="status hidden"></div>
+    </section>
+
+    <section class="panel records-panel">
+      <div class="records-header">
+        <div>
+          <h2>Student Records</h2>
+          <p id="recordCount">0 records</p>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="searchInput" placeholder="Search records">
+          <button type="button" id="refreshBtn" class="secondary">Refresh</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Course</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <tr>
+              <td colspan="4" class="empty">Loading records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
